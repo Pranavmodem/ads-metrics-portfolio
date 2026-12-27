@@ -1,6 +1,6 @@
 # Ads Metrics Catalog
 
-Comprehensive reference for all business metrics used in Netflix Ads analytics, including definitions, formulas, data sources, and usage guidelines.
+Comprehensive reference for all business metrics used in this prototype, including definitions, formulas, data sources, and usage guidelines.
 
 ## Overview
 
@@ -70,7 +70,7 @@ This catalog defines 20+ core metrics across five dimensions: efficiency, engage
 
 **Business Owner**: Ads Finance
 
-**Benchmark**: <= $50 (Netflix Premium tier)
+**Benchmark**: <= $50 (illustrative)
 
 **Calculation Frequency**: Daily
 
@@ -149,7 +149,7 @@ This catalog defines 20+ core metrics across five dimensions: efficiency, engage
 
 **Business Owner**: Ads Analytics
 
-**Benchmark**: >= 4.0x (Netflix target)
+**Benchmark**: >= 4.0x (illustrative)
 
 **Calculation Frequency**: Daily
 
@@ -407,6 +407,6 @@ Watch: CTR trend, CPA trend, ROAS trend (should be relatively stable week-to-wee
 
 ## Questions & Support
 
-- **Metric Definition Questions**: analytics@netflix.com
-- **Data Discrepancies**: data-engineering@netflix.com
-- **Dashboard Access Issues**: it-support@netflix.com
+- **Metric Definition Questions**: analytics@example.com
+- **Data Discrepancies**: data-engineering@example.com
+- **Dashboard Access Issues**: it-support@example.com

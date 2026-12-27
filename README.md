@@ -1,17 +1,18 @@
-# Analytics Engineering Portfolio
+# Ad metrics prototype
 
-**Pranav Modem** (pranavmodem@gmail.com) | Senior Analytics Engineer
+An early prototype by Pranav Modem for exploring ad metrics and attribution. All of
+the data is made up, and the dashboard's numbers are hard-coded or random.
 
-## Overview
+It has been replaced by
+[ads-attribution-metrics-pipeline](https://github.com/Pranavmodem/ads-attribution-metrics-pipeline),
+which runs end to end and scores each model against a known answer. Start there.
 
-A production-grade analytics engineering project demonstrating end-to-end expertise in ad metrics, data modeling, statistical analysis, and campaign optimization for advertising platforms at scale.
-
-This portfolio includes:
-- **Interactive Dashboard** (`index.html`) — Visual exploration of ad metrics and attribution models
-- **Production Data Models** (`sql/`) — dbt-style staging and mart models for BigQuery
-- **Statistical Analysis** (`analysis/`) — Attribution modeling, campaign optimization, A/B testing
-- **Comprehensive Tests** (`tests/`) — Unit tests validating core logic
-- **Reference Documentation** (`docs/`) — Metrics catalog and design decisions
+This repo includes:
+- **Dashboard mockup** (`index.html`): ad metrics and attribution charts with made-up numbers
+- **SQL models** (`sql/`): dbt-style staging and mart models written for BigQuery
+- **Analysis scripts** (`analysis/`): Attribution modeling, campaign optimization, A/B testing
+- **Tests** (`tests/`): 48 unit tests
+- **Docs** (`docs/`): Metrics catalog and design decisions
 
 ## Project Structure
 
@@ -153,7 +154,7 @@ python3 analysis/ab_test_calculator.py
 
 ### 4. SQL Data Models (`sql/`)
 
-Production-ready BigQuery models following dbt conventions:
+BigQuery models following dbt conventions:
 
 **`staging_impressions.sql`**: Data quality layer
 - Deduplicates impressions (row_number)
@@ -210,7 +211,7 @@ Central configuration for the entire pipeline:
 
 ```yaml
 gcp:
-  project_id: "netflix-ads-analytics"
+  project_id: "example-ads-analytics"
   dataset: "ads_metrics_prod"
 
 attribution:
@@ -240,7 +241,7 @@ Definitions for all business metrics:
 
 ### `docs/metrics_catalog.md`
 
-Comprehensive reference (20+ pages) covering:
+Reference covering:
 - **Efficiency metrics**: CPM, CPC, CPA (with formulas, benchmarks, use cases)
 - **Engagement metrics**: CTR, CVR (with business context)
 - **ROI metrics**: ROAS, AOV (with interpretation)
@@ -252,7 +253,7 @@ Comprehensive reference (20+ pages) covering:
 
 ### `docs/design_decisions.md`
 
-Technical writeup (20+ pages) explaining:
+Notes explaining:
 - **Data modeling**: Why staging/mart pattern
 - **Attribution architecture**: Why multiple models in parallel
 - **Attribution window**: Why 28 days
@@ -280,35 +281,6 @@ Technical writeup (20+ pages) explaining:
 - Different conversion types (purchase, subscription, trial)
 - ~40% of users convert within 7 days of impression
 
-## Skills Demonstrated
-
-### Analytics & Metrics
-- Metric design (20+ core metrics with formulas)
-- Attribution modeling (4 different models with tradeoffs)
-- Campaign analysis and optimization
-- Statistical testing and sample size calculation
-- Data quality validation
-
-### Data Engineering
-- dbt conventions (staging/mart pattern)
-- BigQuery SQL at scale (handling late arrivals, deduplication, aggregation)
-- Incremental data pipelines
-- Data quality rules and monitoring
-
-### Software Engineering
-- Python with real data classes and type hints
-- Unit testing with pytest
-- Configuration management (YAML)
-- Makefile automation
-- Git best practices (.gitignore, clean structure)
-- Code documentation (docstrings, README)
-
-### Design & Communication
-- Explaining complex concepts (attribution, statistical testing)
-- First-person technical narrative (design decisions doc)
-- Metrics catalog for non-technical audiences
-- Clear code with meaningful variable names
-
 ## Metrics Highlights
 
 ### Attribution Model Comparison
@@ -324,14 +296,6 @@ The project includes a complete attribution analysis comparing:
 
 Time-decay recommended for most analyses with 7-day exponential half-life.
 
-### Campaign Performance
-
-8-campaign portfolio shows:
-- ROAS range: 1.2x to 4.5x
-- CPA range: $35 to $85
-- CTR range: 0.8% to 5%
-- Performance tiers with reallocation recommendations
-
 ### Statistical Rigor
 
 A/B test calculator handles:
@@ -340,16 +304,12 @@ A/B test calculator handles:
 - Sample size formulas (based on baseline, effect, power)
 - Duration estimation at given traffic levels
 
-## Production Readiness
+## Limits
 
-This project is designed to scale from portfolio piece to a production ads analytics platform:
-
-✓ **Tested**: 54 unit tests validating core logic
-✓ **Documented**: Inline code comments + comprehensive guides
-✓ **Modular**: Each component (analysis, models, tests) is independent
-✓ **Configurable**: All hardcoded values in YAML config
-✓ **Scalable**: SQL models partition and cluster for BigQuery performance
-✓ **Maintainable**: Clear separation of concerns (staging/mart pattern)
+- The data is synthetic: 50 impressions and 20 conversions in `data/`, plus generated journeys in `analysis/`.
+- The dashboard is a static page. It is not connected to the analysis scripts or to a warehouse.
+- The SQL is written for BigQuery. Nothing in this repo runs or tests it.
+- 48 unit tests cover the Python attribution and A/B test code. There is no CI.
 
 ## Running the Full Portfolio
 
@@ -381,6 +341,3 @@ open index.html
 Email: pranavmodem@gmail.com
 Portfolio: This repository
 
----
-
-*Demonstrates production-grade analytics engineering with real-world metrics, rigorous testing, and comprehensive documentation.*

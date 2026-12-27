@@ -3,7 +3,7 @@
 
 # BigQuery Configuration
 gcp:
-  project_id: "netflix-ads-analytics"
+  project_id: "example-ads-analytics"
   dataset: "ads_metrics_prod"
   region: "US"
   staging_dataset: "ads_metrics_staging"
@@ -107,7 +107,7 @@ reporting:
 
   # Report distribution
   email_recipients:
-    - analytics@netflix.com
+    - analytics@example.com
 
   # Slack notification channel
   slack_channel: "#ads-metrics"
