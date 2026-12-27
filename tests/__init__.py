@@ -1,3 +1,3 @@
 """
-Unit tests for Netflix Ads Analytics
+Unit tests for the ad metrics prototype
 """

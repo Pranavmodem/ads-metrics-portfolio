@@ -1,5 +1,5 @@
 """
-Netflix Ads Analytics - Analysis Module
+Ad metrics prototype - Analysis Module
 Provides attribution analysis, campaign optimization, and A/B testing capabilities.
 """
 

@@ -6,7 +6,7 @@ A technical writeup explaining the design choices behind this ads analytics plat
 
 ## Project Overview
 
-This portfolio demonstrates a production-grade analytics engineering project for Netflix's Ads business, spanning data modeling, attribution analysis, campaign optimization, and A/B testing infrastructure. The project is designed to be evaluated by experienced analytics engineers at Netflix.
+This is an early prototype covering data modeling, attribution analysis, campaign optimization and A/B testing for an imaginary streaming ads business. It uses synthetic data and has no connection to any real company.
 
 **Author**: Pranav Modem (pranavmodem@gmail.com)
 
@@ -139,7 +139,7 @@ BI Dashboards:        BigQuery tables ← Looker/Tableau
 
 **Alternative considered**: Python for everything (using pandas, duckdb)
 - **Pros**: Single language, potentially faster prototyping
-- **Cons**: Doesn't scale to production volume; analytics engineers at Netflix expect SQL pipelines
+- **Cons**: Doesn't scale to production volume; analytics teams usually expect SQL pipelines
 
 ### 7. Sample Data: Realistic Synthetic Data
 
@@ -157,7 +157,7 @@ elif channel == "Video": ctr = 0.015-0.03  # Medium
 - **Privacy**: No real user data
 - **Reproducibility**: Seed=42 ensures same data every time
 - **Demonstrability**: Clean data avoids attribution to messy reality
-- **Realism**: Generated to match actual Netflix Ads channel behavior
+- **Realism**: Values chosen by hand to look plausible, not taken from any real platform
 
 **Why these sizes?**
 
@@ -199,7 +199,7 @@ I used **YAML for all configuration**:
 ```yaml
 # pipeline_config.yaml
 gcp:
-  project_id: "netflix-ads-analytics"
+  project_id: "example-ads-analytics"
   dataset: "ads_metrics_prod"
 
 attribution:
@@ -231,7 +231,7 @@ I included **two layers of documentation**:
 - **For engineers**: Code comments explain the "how"
 - **For analysts**: Catalog explains the "why" and "when to use"
 
-This mirrors Netflix's actual analytics engineering practice where both audiences exist.
+Analytics teams often serve both audiences.
 
 ---
 
@@ -260,7 +260,7 @@ All timestamps are **at second precision** (not millisecond). Why?
 Impressions/conversions use **user_id** (not hashed email, not cookie ID). Why?
 
 - Simpler for example code
-- Real Netflix would need deterministic ID linking
+- A real platform would need deterministic ID linking
 - Demonstrates understanding of the problem
 
 ---
@@ -363,7 +363,7 @@ Answer is in `pipeline_config.yaml`, not comments.
 
 ## Conclusion
 
-This project demonstrates **production-quality analytics engineering** by:
+What the prototype tries to practice:
 
 1. Using industry-standard patterns (dbt staging/marts)
 2. Making deliberate tradeoffs (explained above)
@@ -371,7 +371,7 @@ This project demonstrates **production-quality analytics engineering** by:
 4. Building testable, maintainable code
 5. Focusing on clarity over cleverness
 
-The architecture scales from portfolio project to production Netflix Ads platform with minimal changes—just swap synthetic data for real BigQuery sources.
+It has not been run against a real warehouse, so treat the scaling notes above as design intent.
 
 ---
 

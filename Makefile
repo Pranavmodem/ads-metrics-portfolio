@@ -2,7 +2,7 @@
 
 # Default target
 help:
-	@echo "Netflix Ads Analytics Portfolio"
+	@echo "Ad metrics prototype"
 	@echo "================================"
 	@echo ""
 	@echo "Available commands:"
